@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Audio Player</title>
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <script src="js/player.js" defer></script>
+</head>
+<body>
+
+    <audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="metadata"></audio>
+    <!--I use this link for prototyping only. -->
+    <div class="player">
+
+        <button class="player-btn" id="playBtn" type="button" aria-label="Play">
+            <img class="icon icon-play"  src="icons/playerPlay.svg"  alt="">
+            <img class="icon icon-pause" src="icons/playerPause.svg" alt="">
+        </button>
+
+        <div class="track-name" id="trackName">
+            <div class="track-name-clip">
+                <span class="track-name-text" id="trackNameText"> </span>
+            </div>
+            <img class="track-name-outline" src="icons/progressBarOutline.svg" alt="">
+        </div>
+
+        <div class="progress" id="progress" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bg"></div>
+            <div class="progress-fill" id="progressFill"></div>
+            <img class="progress-outline" src="icons/progressBarOutline.svg" alt="">
+            <img class="progress-thumb" id="progressThumb" src="icons/progressBarThingy.svg" alt="">
+        </div>
+    </div>
+</body>
+</html>

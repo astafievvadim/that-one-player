@@ -1,0 +1,197 @@
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('../fonts/RobotoCondensed-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('../fonts/RobotoCondensed-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  background-color: #1E3A5F;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Roboto Condensed', system-ui, -apple-system, sans-serif;
+}
+
+.player {
+  --u: min(calc(100vw / 1920), 1px);
+  --btn:   calc(360  * var(--u));
+  --bar-w: calc(1110 * var(--u));
+  --bar-h: calc(120  * var(--u));
+  --pad:   calc(24   * var(--u));
+
+  --bar-radius:  calc(16.7 * var(--u));
+  --bar-bg:      #FDE8E4;
+  --bar-fill:    #E85D4A;
+
+  display: grid;
+  grid-template-columns: var(--btn) var(--bar-w);
+  column-gap: calc(24 * var(--u));
+  row-gap:    calc(24 * var(--u));
+  padding: var(--pad);
+  border-radius: calc(16 * var(--u));
+}
+
+/* ---------- Button ---------- */
+.player-btn {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: var(--btn);
+  height: var(--btn);
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.player-btn .icon {
+  width: var(--btn);
+  height: var(--btn);
+  grid-area: 1 / 1;
+}
+
+.player-btn .icon-pause { display: none; }
+.player-btn.is-playing .icon-play  { display: none; }
+.player-btn.is-playing .icon-pause { display: block; }
+
+/* ---------- Track name ---------- */
+.track-name {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  position: relative;
+  width: var(--bar-w);
+  height: var(--bar-h);
+  background: var(--bar-bg);
+  border-radius: var(--bar-radius);
+  color: #0F172A;
+  font-size: calc(48 * var(--u));
+  overflow: hidden;              /* fallback clip if the outline ever bleeds */
+}
+
+/* Text viewport: 80% wide, centered, full height. Clips scrolling text. */
+.track-name-clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.track-name-text {
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: lowercase;
+}
+
+/* Scrolling mode: anchor to the left edge of the clip, not centered */
+.track-name.scrolling .track-name-clip {
+  justify-content: flex-start;
+}
+
+.track-name.scrolling .track-name-text {
+  animation: scroll-text var(--scroll-duration, 10s) linear infinite;
+}
+
+/* Gap between the two copies = 10% of clip width.
+   Resolves against flex-container width (the 888px clip) → ~89px at 1920. */
+.track-name.scrolling .track-name-text + .track-name-text {
+  margin-left: 10%;
+}
+
+@keyframes scroll-text {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(var(--scroll-distance, 0px)); }
+}
+
+/* Outline drawn on top of everything, same scale as the progress outline */
+.track-name-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.02);
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+
+.progress {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  position: relative;
+  width: var(--bar-w);
+  height: var(--bar-h);
+  cursor: pointer;
+  user-select: none;
+}
+
+.progress-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bar-bg);
+  border-radius: var(--bar-radius);
+  pointer-events: none;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--bar-fill);
+  border-radius: var(--bar-radius);
+  pointer-events: none;
+}
+
+.progress-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.02) scaleX(-1) scaleZ(-1);
+  transform-origin: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.progress-thumb {
+  position: absolute;
+  top: -15%;
+  height: 130%;
+  width: auto;
+  left: 0%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.progress::before {
+  content: "";
+  position: absolute;
+  inset: calc(-12 * var(--u)) 0;
+}

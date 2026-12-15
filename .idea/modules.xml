@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/that-one-player.iml" filepath="$PROJECT_DIR$/.idea/that-one-player.iml" />
+      <module fileurl="file://$PROJECT_DIR$/backend/thatoneplayer-backend.iml" filepath="$PROJECT_DIR$/backend/thatoneplayer-backend.iml" />
+    </modules>
+  </component>
+</project>
